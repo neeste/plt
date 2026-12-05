@@ -44,6 +44,10 @@ altfnt.txt : pltfnt
 symfnt.txt : pltfnt
 	./pltfnt -f2 -t > symfnt.txt
 
+# TrueType collections (requires: pip install fonttools shapely)
+ttc :
+	python3 makettc.py
+
 pft : stdfnt.pft altfnt.pft symfnt.pft
 
 stdfnt.pft : pltfnt stdfnt.txt

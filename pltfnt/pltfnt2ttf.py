@@ -38,7 +38,7 @@ import sys
 from fontTools import agl
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.ttLib import TTCollection
+from fontTools.ttLib import TTCollection, newTable
 from shapely.geometry import LineString, MultiLineString
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
@@ -212,6 +212,7 @@ def build_face(header, glyphs, family, style, stroke):
     fb.setupHorizontalHeader(ascent=ymax, descent=ymin)
     ps = "%s-%s" % (family.replace(" ", ""), style.replace(" ", ""))
     fb.setupNameTable({
+        "copyright": "Copyright © 1988-2026 Stephen Neely",
         "familyName": family,
         "styleName": style,
         "uniqueFontIdentifier": "1.000;NONE;" + ps,
@@ -223,13 +224,20 @@ def build_face(header, glyphs, family, style, stroke):
     fb.setupOS2(sTypoAscender=ymax, sTypoDescender=ymin, sTypoLineGap=0,
                 usWinAscent=ymax, usWinDescent=-ymin,
                 usWeightClass=700 if bold else 400,
-                fsSelection=fsSelection,
+                fsSelection=fsSelection, fsType=0,
                 sCapHeight=top("H", CHH_UNITS), sxHeight=top("x", 420))
-    fb.setupPost(italicAngle=-float(ITALIC_DEG) if italic else 0.0)
+    fb.setupPost(italicAngle=-float(ITALIC_DEG) if italic else 0.0,
+                 underlinePosition=-120,
+                 underlineThickness=round(stroke * SCALE))
     fb.font["head"].macStyle |= (1 if bold else 0) | (2 if italic else 0)
     if italic:
         fb.font["hhea"].caretSlopeRise = UPM
         fb.font["hhea"].caretSlopeRun = round(UPM * ITALIC_SHEAR)
+    # unhinted outlines: ask Windows GDI for antialiasing at all sizes
+    gasp = newTable("gasp")
+    gasp.version = 1
+    gasp.gaspRange = {0xFFFF: 0x000F}
+    fb.font["gasp"] = gasp
     return fb.font
 
 
