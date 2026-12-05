@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* winout.c - WinMain for libout with win32 */
 
 #include <string.h>
@@ -21,33 +23,6 @@ HDC     GetPrinterDC(void);
 static int file_flag = 0;
 
 /****************************************************************************
- *  parse_command_line
- ****************************************************************************/
-
-char **
-parse_command_line(char *C, int *argc)
-{
-    char *s;
-    int n = 0;
-    static char *argv[80];
-
-    s = _strdup(C);
-    argv[n++] = "arg0";
-    while (*s) {
-	while (isspace(*s))
-	    s++;
-	if (*s)
-	    argv[n++] = s++;
-	while (*s && !isspace(*s))
-	    s++;
-	if (*s)
-	    *s++ = 0;
-    }
-    *argc = n;
-    return (argv);
-}
-
-/****************************************************************************
  *  WinMain
  ****************************************************************************/
 
@@ -58,13 +33,8 @@ WinMain(HINSTANCE I, HINSTANCE P, LPSTR C, int S)
     int ac, f = 0;
     static char *pgm = "TSTOUT";
 
-#ifdef mgw
-    av = parse_command_line(C, &ac);
-    av[0] = pgm;
-#else
     ac = __argc;
     av = __argv;
-#endif
     if (!win_init(I, pgm))
         return (1);
     if (ac > 1) {
@@ -105,7 +75,7 @@ static POINT   MousePos;
 /****************************************************************************/
 
 void
-beg_pg()
+beg_pg(void)
 {
     RECT r;
 
@@ -114,7 +84,7 @@ beg_pg()
 }
 
 void
-end_pg()
+end_pg(void)
 {
     UpdateWindow(hWnd);
     if (!exit_flag && !file_flag) {
@@ -126,7 +96,7 @@ end_pg()
 /****************************************************************************/
 
 static void
-msg_loop()
+msg_loop(void)
 {
     MSG   msg;
 
@@ -306,7 +276,7 @@ AboutDlgProc(HWND hDlg, WORD message, WORD wParam, LONG lParam)
 }
 
 static void
-create_DCDrw()
+create_DCDrw(void)
 {
     HDC hDCDsp;
     RECT r;
@@ -378,7 +348,7 @@ win_init(HINSTANCE hInstance, char *title)
 }
 
 int
-win_done()
+win_done(void)
 {
     print_end();
     if (!exit_flag && !file_flag) {
@@ -393,7 +363,7 @@ win_done()
 }
 
 int
-win_file()
+win_file(void)
 {
     return (file_flag);
 }
@@ -413,7 +383,7 @@ win_title(char *s)
 }
 
 void
-win_quit()
+win_quit(void)
 {
     if (hWnd && hDCDrw) {
         DeleteDC(hDCDrw);
@@ -446,13 +416,13 @@ win_open(char *title, char *filter, char *fn)
 /**********************************************************************/
 
 static void
-pr_beg_pg()
+pr_beg_pg(void)
 {
     (void) StartPage(hdcPrint);
 }
 
 static void
-pr_end_pg()
+pr_end_pg(void)
 {
     (void) EndPage(hdcPrint);
 }
@@ -479,11 +449,11 @@ GetPrinterDC(void)
 	return (pd.hDC);
     }
 
-    return 0;
+    return;
 }
 
 void
-print_start()
+print_start(void)
 {
     int x, y;
     static DOCINFO  di = {sizeof(DOCINFO), "WINOUT", NULL};
@@ -499,7 +469,7 @@ print_start()
 }
 
 void
-print_end()
+print_end(void)
 {
     if (hdcPrint) {
         EndDoc(hdcPrint);

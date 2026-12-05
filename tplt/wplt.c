@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 /* wplt.c - WinMain for PLT with win32 */
 
 #include <stdio.h>
@@ -14,9 +16,7 @@
 #include "../out/output.h"
 
 
-#ifndef mgw
 #include <htmlhelp.h>
-#endif
 #ifndef WIN32
 #define _access access
 #define _hypot  hypot
@@ -99,7 +99,7 @@ static POINT   MousePos;
 /****************************************************************************/
 
 static void
-beg_pg()
+beg_pg(void)
 {
     RECT r;
 
@@ -108,15 +108,15 @@ beg_pg()
 }
 
 static void
-end_pg()
+end_pg(void)
 {
     if (print_mode) {
 	file_flag = REPLOT;	// fixes failure to update after printing
 	print_mode = 0;
-	return;
+    return;
     }
     if (end_page) {
-	return;
+    return;
     }
     if (!exit_flag && !file_flag) {
         UpdateWindow(hWnd);
@@ -136,7 +136,7 @@ end_pg()
 	    sprintf(str, "%d %s written.%s", num_errs, msg, question);
 	    if (MessageBox(hWnd, str, caption, mb_type) == IDYES) {
 		file_flag = VIEW_LOG;
-		return;
+    return;
 	    }
 	}
         loop_flag = 1;
@@ -147,7 +147,7 @@ end_pg()
 /****************************************************************************/
 
 static void
-msg_loop()
+msg_loop(void)
 {
     MSG   msg;
 
@@ -170,7 +170,7 @@ win_reset(int file_cmd)
     file_flag = file_cmd;
     loop_flag = 0;
     if ((file_cmd == UPDATE) || (zoom_level > 0))
-	return;
+    return;
     GetClientRect(hWnd, &r);
     cx = r.right - r.left;
     cy = r.bottom - r.top;
@@ -228,7 +228,7 @@ make_help_path(char *efn)
     /* look in current directory */
     strcpy(hfn, HELPFILE);
     if (_access(hfn, 0) == 0) {
-        return;
+    return;
     }
     /* extract EXE directory */
     strcpy(hfn, efn);
@@ -237,14 +237,14 @@ make_help_path(char *efn)
     strcat(hfn, HELPFILE);
     /* look in EXE directory */
     if (_access(hfn, 0) == 0) {
-        return;
+    return;
     }
     remove_path_element(hfn);
     remove_path_element(hfn);
     strcat(hfn, HELPFILE);
     /* look in EXE parent directory */
     if (_access(hfn, 0) == 0) {
-        return;
+    return;
     }
     /* help file not found */
     strcpy(hfn, HELPFILE);
@@ -292,11 +292,9 @@ OutMenu(HWND hWindow, INT idval)
             (DLGPROC)lpAbout );
         break;
 
-#ifndef mgw
     case MN_HELP_MANUAL:
         HtmlHelp( hWindow, hfn, 0, 0 );
         break;
-#endif
     }
 }
 
@@ -314,7 +312,7 @@ out_paint(HWND hw, PAINTSTRUCT ps)
     w = ps.rcPaint.right - ps.rcPaint.left;
     h = ps.rcPaint.bottom - ps.rcPaint.top;
     if (h == 0 || w == 0)
-	return;
+    return;
     BitBlt(hDCDsp, x, y, w, h, hDCDrw, x, y, SRCCOPY);
 
     GetClientRect(hw, &r);
@@ -502,7 +500,7 @@ AboutDlgProc(HWND hDlg, WORD message, WORD wParam, LONG lParam)
 }
 
 static void
-create_DCDrw()
+create_DCDrw(void)
 {
     HDC hDCDsp;
     RECT r;
@@ -591,7 +589,7 @@ win_title(char *s)
 }
 
 int
-win_done()
+win_done(void)
 {
     if (file_flag) {
         if (file_flag == REPLOT)
@@ -602,7 +600,7 @@ win_done()
 }
 
 int
-win_wait()
+win_wait(void)
 {
     if (!exit_flag && !file_flag) {
         loop_flag = -1;
@@ -635,14 +633,14 @@ set_page(int page)
 }
 
 int
-inq_page()
+inq_page(void)
 {
     return (break_page);
 }
 #endif
 
 void
-win_quit()
+win_quit(void)
 {
     if (hWnd && hDCDrw) {
         DeleteDC(hDCDrw);
@@ -697,13 +695,13 @@ win_multi_open(char *title, char *filter, char *fn)
 /****************************************************************************/
 
 static void
-pr_beg_pg()
+pr_beg_pg(void)
 {
     (void) StartPage(hdcPrint);
 }
 
 static void
-pr_end_pg()
+pr_end_pg(void)
 {
     (void) EndPage(hdcPrint);
 }
@@ -912,7 +910,7 @@ copy_clip(char *pfn)
 }
 
 static void
-batch_print()
+batch_print(void)
 {
     int i, n;
     char fn[MAX_MULTI], file_name[MAX_PATH];
@@ -943,33 +941,6 @@ batch_print()
 
 
 /****************************************************************************
- *  parse_command_line
- ****************************************************************************/
-
-char **
-parse_command_line(char *C, int *argc)
-{
-    char *s;
-    int n = 0;
-    static char *argv[80];
-
-    s = _strdup(C);
-    argv[n++] = "arg0";
-    while (*s) {
-	while (isspace(*s))
-	    s++;
-	if (*s)
-	    argv[n++] = s++;
-	while (*s && !isspace(*s))
-	    s++;
-	if (*s)
-	    *s++ = 0;
-    }
-    *argc = n;
-    return (argv);
-}
-
-/****************************************************************************
  *  WinMain
  ****************************************************************************/
 
@@ -983,13 +954,8 @@ WinMain(HINSTANCE I, HINSTANCE P, LPSTR C, int S)
                           "All Files\0" "*.*\0";
     static char *lfn = "plt.log";
 
-#ifdef mgw
-    av = parse_command_line(C, &ac);
-    av[0] = pgm;
-#else
     ac = __argc;
     av = __argv;
-#endif
     for (i = 1; i < ac && av[i][0] == '-'; i++) {
         if (av[i][1] == 'v') {
             vflg++;
