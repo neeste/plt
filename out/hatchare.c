@@ -27,7 +27,7 @@ hatcharea(int n, float *px, float *py)
 
     i = copa_.curfasi / 9;
     if (i < 0 || 1 < i)
-	return;
+    return;
     pencolor(copa_.curfaci, 0);
     penwid(copa_.curfalw);
     ls = linsp[i] / GN;

@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* cnglun.c */
 /*
  * 	cnglun

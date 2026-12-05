@@ -32,11 +32,11 @@ axtick(char revers, char xflag, char bflag, char eflag,
  *
  */
     if (vint == 0.0 && vcyc == 0.0)
-	return;
+    return;
     if (vtsz == 0.0)
-	return;
+    return;
     if (vmax == vmin)
-	return;
+    return;
 /*
  * Determine the offset to the first tick and minor tick length
  */

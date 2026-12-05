@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* cincl.h */
 
 struct cincl {

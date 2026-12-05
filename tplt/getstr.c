@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <stdio.h>
+
 /* get_str.c */
 
 #include "plt.h"
@@ -81,7 +84,7 @@ pubchr(int c)
 	pubbuf[i] = (char *) malloc(pubsiz[i]);
     } else if (ncpb[i] >= MAXPUBC) {
 	errout("Excessive macro push back\n");
-	return;
+    return;
     } else if (pubsiz[i] <= ncpb[i]) {
 	pubsiz[i] += MAXLINE;
 	pubbuf[i] = (char *) realloc(pubbuf[i], pubsiz[i]);
@@ -89,7 +92,7 @@ pubchr(int c)
     if (pubbuf[i] == NULL) {
 	errout("Not enough memory for macro push back\n");
 	pubsiz[i] = 0;
-	return;
+    return;
     }
     pubbuf[i][ncpb[i]++] = c;
 }

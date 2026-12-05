@@ -1,3 +1,8 @@
+#include <stdlib.h>
+#include <stdio.h>
+
+void free_dat(void);
+
 /*
  * tplt.c - main routine for PLT program
  */
@@ -180,7 +185,7 @@ tplt(int argc, char **argv)
 	    case 'v':
 		version();
 		fatal(0);
-		return;
+    return;
 	    }
 #ifdef MAIN	    /* Allow parameters setting in command line */
 	} else if (strchr(cav, '=') != NULL) {
@@ -202,7 +207,7 @@ tplt(int argc, char **argv)
             if (misc_.lunin == NULL) {
                 sprintf(ctext_.msg, "plt: can't open file %s\n", misc_.filinm);
                 fatal(1);
-                return;
+    return;
             }
             if (incldf) {
                 merge();
@@ -253,8 +258,7 @@ usage(void)
     printf(" -v   = print version\n");
 }
 
-void
-free_dat()
+void free_dat(void)
 {
     free_zero(xdat);
     free_zero(ydat);

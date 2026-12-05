@@ -5,6 +5,7 @@
 
 #import <Cocoa/Cocoa.h>
 #import <CoreGraphics/CoreGraphics.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 #define MAXPATH 1024
 
@@ -183,7 +184,16 @@ static NSString     *editApp = @"TextEdit";
                     NSString *pltFile = [PlotView getFileName];
                     NSString* folder = [pltFile stringByDeletingLastPathComponent];
                     NSString *logFile = [folder stringByAppendingPathComponent:@"plt.log"];
-                    [[NSWorkspace sharedWorkspace] openFile:logFile withApplication:@"TextEdit"];
+                    NSTask *task = [[NSTask alloc] init];
+                    [task setLaunchPath:@"/usr/bin/open"];
+                    [task setArguments:@[@"-a", @"TextEdit", logFile]];
+                    NSError *err = nil;
+                    if (@available(macOS 10.13, *)) {
+                        [task launchAndReturnError:&err];
+                    } else {
+                        [task launch];
+                    }
+                    [task release];
                 }
             }];
         } else {
@@ -400,7 +410,14 @@ void epsfix(char *sfn) {
     [panel setCanChooseFiles:YES];
     [panel setCanChooseDirectories:NO];
     [panel setAllowsMultipleSelection:NO];
-    [panel setAllowedFileTypes:@[@"plt"]];
+    if (@available(macOS 11.0, *)) {
+        [panel setAllowedContentTypes:@[[UTType typeWithFilenameExtension:@"plt"]]];
+    } else {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+        [panel setAllowedFileTypes:@[@"plt"]];
+#pragma clang diagnostic pop
+    }
     
     if ([panel runModal] == NSModalResponseOK) {
         NSURL *url = [[panel URLs] firstObject];
@@ -493,7 +510,18 @@ void epsfix(char *sfn) {
     [panel setNameFieldStringValue:newFile];
     [panel setDirectoryURL:folderURL];
     [panel setShowsTagField:false];
-    [panel setAllowedFileTypes:extensions];
+    if (@available(macOS 11.0, *)) {
+        NSMutableArray *types = [NSMutableArray array];
+        for (NSString *ext in extensions) {
+            [types addObject:[UTType typeWithFilenameExtension:ext]];
+        }
+        [panel setAllowedContentTypes:types];
+    } else {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+        [panel setAllowedFileTypes:extensions];
+#pragma clang diagnostic pop
+    }
     [panel beginWithCompletionHandler:^(NSInteger result){
         if (result == NSModalResponseOK) {
             NSURL*  theURL = [panel URL];
@@ -519,7 +547,16 @@ void epsfix(char *sfn) {
 - (IBAction)editFile:(id)sender {
     NSString *pltFile = [PlotView getFileName];
     if (pltFile.length > 0) {
-        [[NSWorkspace sharedWorkspace] openFile:pltFile withApplication:editApp];
+        NSTask *task = [[NSTask alloc] init];
+        [task setLaunchPath:@"/usr/bin/open"];
+        [task setArguments:@[@"-a", editApp, pltFile]];
+        NSError *err = nil;
+        if (@available(macOS 10.13, *)) {
+            [task launchAndReturnError:&err];
+        } else {
+            [task launch];
+        }
+        [task release];
     }
 }
 - (IBAction)showHelp:(id)sender {
@@ -555,7 +592,16 @@ void epsfix(char *sfn) {
     if (pltFile.length > 0) {
         NSString* folder = [pltFile stringByDeletingLastPathComponent];
         NSString *logFile = [folder stringByAppendingPathComponent:@"plt.log"];
-        [[NSWorkspace sharedWorkspace] openFile:logFile withApplication:editApp];
+        NSTask *task = [[NSTask alloc] init];
+        [task setLaunchPath:@"/usr/bin/open"];
+        [task setArguments:@[@"-a", editApp, logFile]];
+        NSError *err = nil;
+        if (@available(macOS 10.13, *)) {
+            [task launchAndReturnError:&err];
+        } else {
+            [task launch];
+        }
+        [task release];
     }
 }
 @end

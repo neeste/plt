@@ -19,7 +19,7 @@ axes4(void)
  */
     xanlen = yanlen = ranlen = tanlen = 0.0;
     if (size_.annlnw == 0)
-	return;
+    return;
     setchh(size_.hitann);	/* Set annotation height */
     setchxp(1.0);		/* Set character expansion factor */
     setchsp(0.0);		/* Set character spacing */

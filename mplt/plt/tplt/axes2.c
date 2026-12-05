@@ -23,7 +23,7 @@ axes2(void)
  * Process AXIS TICKS
  */
     if (size_.axlnw == 0.0)
-	return;
+    return;
     out = (param_.ticdir == 0.0);
     top = (param_.tmin != 0.0 || param_.tmax != 0.0);
     right = (param_.rmin != 0.0 || param_.rmax != 0.0);

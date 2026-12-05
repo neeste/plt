@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  *
  *    USAGE:  numlen = NUMB2 (IAX,X,Y,FPN,NDIG)

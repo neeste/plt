@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  * bindat - open include file
  *
@@ -75,7 +77,7 @@ bindat(char *instr)
     if ((fd = bopen(pn)) < 0) {
 	sprintf(ctext_.msg, " *** can't open BDATA file: %s\n", pn);
 	errout(ctext_.msg);
-	return;
+    return;
     }
     nbr = bin_read(fd, (char *) &dathdr.magic, (int) sizeof(dathdr));
     if (nbr != sizeof(dathdr) || dathdr.magic != 12345
@@ -86,7 +88,7 @@ bindat(char *instr)
 	sprintf(ctext_.msg, " magic = %d, nbpv = %d, nvpp=%d, npnt=%d\n",
 	    dathdr.magic, dathdr.nbpv, dathdr.nvpp, dathdr.npnt);
 	errout(ctext_.msg);
-	return;
+    return;
     }
     n = dathdr.npnt;
     while ((ndatp + n) > maxnp)

@@ -11,7 +11,7 @@ getbox(int n, float  *px, float  *py,
     *by1 = py[0];
     *by2 = py[0];
     if (n <= 0)
-	return;
+    return;
     for (i = 0; i < n; i++) {
 	if (*bx1 > px[i])
 	    *bx1 = px[i];

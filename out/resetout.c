@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 /*
  * resetout - reset output
  */

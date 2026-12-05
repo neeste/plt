@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  * 	setup - parses command line of plt and initializes program
  *

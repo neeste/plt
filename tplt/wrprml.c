@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* wrprml.c - write parameter list to errout */
 
 #include <string.h>

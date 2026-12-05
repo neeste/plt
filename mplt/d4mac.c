@@ -1,3 +1,5 @@
+#include <string.h>
+
 /*
  * d4mac - Apple OSX & iOS
  */
@@ -6,6 +8,7 @@
 #include <UIKit/UIKit.h>    // iPhone
 #else
 #include <CoreGraphics/CoreGraphics.h>  // Mac Carbon
+#include <CoreText/CoreText.h>
 #endif
 #include <stdio.h>
 #include "../out/output.h"
@@ -67,6 +70,7 @@ d4bind(void)
     d_pnwd = d4pnwd;
     d_fill = d4fill;
     d_curv = d4curv;
+    d_clip = setclip;
 }
 
 /*
@@ -115,7 +119,7 @@ d4trns(double xx, double yy, int do_gs)
     if (newpage) {
 	beg_page();
     }
-    if (npnt >= MAXPATH || do_gs == 0) {
+    if (npnt >= MAXPATH) {
 	stroke_path();
     }
     ix = XTRAN(xx, yy);
@@ -129,6 +133,10 @@ d4trns(double xx, double yy, int do_gs)
 	}
         CGContextAddLineToPoint(ctx, ix, iy);
 	npnt++;
+    } else {
+        if (npnt > 0) {
+            CGContextMoveToPoint(ctx, ix, iy);
+        }
     }
     xpos = ix;
     ypos = iy;
@@ -209,7 +217,7 @@ d4fill(int n, float *px, float *py, int fg, int nc)
     }
     c = (fg) ? dev_.fgci : dev_.bgci;
     if (c < 0) {
-	return;
+    return;
     }
 //    CGContextSaveGState(ctx);
     setrgb(c);
@@ -253,7 +261,7 @@ setrgb(int c)
     CGFloat rgb[4];
 
     if (!csp) {
-	return;
+    return;
     }
     if (c != lastcolor) {	/* set rgb color */
 	stroke_path();		/* flush any remaining path */
@@ -299,7 +307,7 @@ background(void)
     y2 = YTRAN(XPAGE,YPAGE);
 
     if (dev_.fnci <0 || dev_.bgci < 0)
-        return;
+    return;
     r.origin.x = x1;
     r.origin.y = y1;
     r.size.width = x2 - x1 + 1;
@@ -389,6 +397,7 @@ setclip(void)
     iy2 = YTRAN(cclip_.tcx2 , cclip_.tcy2);
     if (cx1 != ix1 || cy1 != iy1 
 	|| cx2 != ix2 || cy2 != iy2) {
+        stroke_path();
 	CGContextResetClip(ctx);
 	CGContextBeginPath(ctx);
 	CGContextMoveToPoint(ctx, ix1, iy1);
@@ -520,8 +529,24 @@ info_line(CGContextRef c, float mx, float my, float vx, float vy, int m)
     CGContextAddRect(c, CGRectMake(0, vy, ix + w, -1.5 * sy));
     CGContextFillPath(c);
     setrgb(0);
-    CGContextSelectFont(c, "Courier", sy, kCGEncodingMacRoman);
-    CGContextSetTextDrawingMode(c, kCGTextFill);
-    CGContextShowTextAtPoint(c, ix, iy, s, n);
+    CFStringRef string = CFStringCreateWithBytes(kCFAllocatorDefault, (const UInt8 *)s, n, kCFStringEncodingUTF8, false);
+    if (string) {
+        CTFontRef font = CTFontCreateWithName(CFSTR("Courier"), sy, NULL);
+        CFStringRef keys[] = { kCTFontAttributeName };
+        CFTypeRef values[] = { font };
+        CFDictionaryRef attributes = CFDictionaryCreate(kCFAllocatorDefault, (const void **)&keys, (const void **)&values, sizeof(keys) / sizeof(keys[0]), &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+        
+        CFAttributedStringRef attrString = CFAttributedStringCreate(kCFAllocatorDefault, string, attributes);
+        CTLineRef line = CTLineCreateWithAttributedString(attrString);
+        
+        CGContextSetTextPosition(c, ix, iy);
+        CTLineDraw(line, c);
+        
+        CFRelease(line);
+        CFRelease(attrString);
+        CFRelease(attributes);
+        CFRelease(font);
+        CFRelease(string);
+    }
     lnc = n;
 }

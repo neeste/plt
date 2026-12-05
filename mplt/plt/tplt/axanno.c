@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* axanno.c
  *
  *	PURPOSE: PLT routine to plot axis annotations.

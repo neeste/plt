@@ -33,7 +33,7 @@ wave(int npts, float *ydat, float *xdat)
     Scale the data values
  */
     if (npts < 2)
-	return;
+    return;
     x1 = xpos(axes_.rxmin);
     x2 = xpos(axes_.rxmax);
     dx = (x2 - x1) / (npts - 1);

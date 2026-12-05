@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <stdio.h>
+
 /* lookup.c - PLT function to scan LIST of praramter names
  *
  *	USAGE:		i = lookup(s)

@@ -697,7 +697,7 @@ expr_err(char *s, char *e, int c)
     static int errcnt = 0;
 
     if (errcnt++ > 100)
-	return;
+    return;
     j = (int)(255 - strlen(ms));
     n = (int) (e - s);
     if (n > j)

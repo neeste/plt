@@ -1,3 +1,7 @@
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+
 /* sound.c - play sound with specidified frequency and duration */
 
 #ifdef WIN32
@@ -23,7 +27,7 @@ static UINT cardNumber = 0;
 static WAVEHDR whdro[NBNK];
 
 static void
-open_out()
+open_out(void)
 {
     int i;
     WAVEFORMATEX  f;
@@ -62,7 +66,7 @@ open_out()
 }
 
 static void
-close_out()
+close_out(void)
 {
     if (device_opened) {
 	waveOutClose(hWaveOut);
@@ -126,7 +130,7 @@ sound_play(double frq, double dur)
     static double pi = 3.1415927;
 
     if (!sound_enabled)
-        return;
+    return;
     n = round(dur * rate);
     d = rate / 100;
     if (d > (n / 4)) {
@@ -152,7 +156,7 @@ sound_play(double frq, double dur)
 }
 
 void
-sound_wait()
+sound_wait(void)
 {
     while (tail != head) {
 	wait_out((tail + 1) % NBNK);
@@ -161,7 +165,7 @@ sound_wait()
 }
 
 void
-sound_stop()
+sound_stop(void)
 {
     waveOutReset(hWaveOut);
     sound_wait();

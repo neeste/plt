@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <stdio.h>
+
 /*
  * opnout - open output
  */
@@ -46,6 +49,9 @@ opnout(int device)
 	    fpout = fopen("out.cgm", "wb");
 	} else if (device == 7) {
 	    fpout = fopen("out.emf", "wb");
+	} else {
+	    _setmode(_fileno(stdout), _O_BINARY);
+	    fpout = stdout;
 	}
     }
 #else /* WIN32 */
@@ -69,17 +75,18 @@ opnout(int device)
  * clsout - close output
  */
 void
-clsout()
+clsout(void)
 {
     if (dev_.isopen == 0)
-	return;
+    return;
     DEV_CLOSE();
     reset_colors();
     reset_fonts();
     fflush(fpout);
 #ifdef WIN32
-    if (fpout) {  
-	fclose(fpout);
+    if (fpout) {
+	if (fpout != stdout)
+	    fclose(fpout);
 	fpout = NULL;
     }
     if (copa_.nerrs > 0) {
@@ -106,7 +113,7 @@ clsout()
  * page - go to a new page
  */
 void
-page()
+page(void)
 {
     DEV_PAGE();
     dev_.posknwn = 0;
@@ -115,9 +122,7 @@ page()
 #include "font.h"
 
 int
-ldfont(fn, ft)
-char   *fn;
-int     ft;
+ldfont(char *fn, int ft)
 {
     int     fnttyp, mxg, mxn;
     int     ifd, swpbyt = 0;
@@ -207,7 +212,7 @@ int     ft;
 /* defdev - return device number for default device */
 
 int
-defdev()
+defdev(void)
 {
     return (chkdev());
 }

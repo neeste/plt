@@ -21,7 +21,7 @@ line(int n, float *px, float *py)
     float   x1, y1, x2, y2, x1t, y1t, x2t, y2t;
 
     if (n <= 1)
-	return;
+    return;
     pencolor(copa_.curpci, 0);
     pwid = (copa_.curplw < 0) ? copa_.curplw : copa_.curplw * 0.005;
     penwid(pwid);

@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* nxtlin.c */
 /*
  *
@@ -191,8 +193,7 @@ isdata(char *s)
 }
 
 static int
-is_seq(s)
-char   *s;
+is_seq(char *s)
 {
     int ic, n1, n2, nd;
 
@@ -225,7 +226,7 @@ do_macro(char *cmdstr)
     char   *cs, *av[MXNARG];
 
     if ((mc = indx(cmdstr, '%')) == 0)
-	return;
+    return;
     cs = cmdstr + mc;
     mac_parse(cs, av, &ac);
     if (strcmp(av[0], "define") == 0) {
@@ -286,16 +287,16 @@ mac_install(int ac, char **av)
 #endif
 
     if (ac < 2)
-	return;
+    return;
     mac_undefine(ac, av);
     if (nmd >= MXNMAC) {
 	errout("too many macros\n");
-	return;
+    return;
     }
     nc = (int)strlen(av[1]);
     if ((md[nmd].nam = (char *) malloc(nc + 1)) == NULL) {
 	errout("not enough memory for macro\n");
-	return;
+    return;
     }
     strcpy(md[nmd].nam, av[1]);
 
@@ -321,7 +322,7 @@ mac_install(int ac, char **av)
 		if (ts == NULL) {
 		    errout("not enough memory for macro definition\n");
 		    free(ds);
-                    return;
+    return;
 		}
                 memcpy(ts,ds,ns);
                 free(ds);
@@ -336,7 +337,7 @@ mac_install(int ac, char **av)
     } else {
 	if ((md[nmd].def = (char *) malloc(strlen(av[2]) + 1)) == NULL) {
 	    errout("not enough memory for macro definition\n");
-	    return;
+    return;
 	}
 	strcpy(md[nmd].def, av[2]);
     }
@@ -355,9 +356,9 @@ mac_undefine(int ac, char **av)
     int     i, mn;
 
     if (ac < 2 || nmd < 1)
-	return;
+    return;
     if ((mn = mac_lookup(av[1])) < 0)
-	return;
+    return;
     free(md[mn].nam);
     free(md[mn].def);
     nmd--;
@@ -376,14 +377,14 @@ mac_repeat(int ac, char **av)
     static char *fn = "!repeat";
 
     if (ac < 2)
-	return;
+    return;
     if (getnum(av[1], &tmp, " \t") < 0)
-	return;
+    return;
     nr = (int) tmp;
     av[1] = fn;
     mac_install(ac, av);
     if ((mn = mac_lookup(fn)) < 0)
-	return;
+    return;
     av[0] = repnum;
     for (i = nr; i > 0; i--) {
 	sprintf(repnum, "%d", i);
@@ -400,10 +401,10 @@ mac_for(int ac, char **av)
     static char *da_for[2] = {"", "!for"};
 
     if (ac < 2)
-	return;
+    return;
     mac_install(2, da_for);
     if ((mn = mac_lookup(da_for[1])) < 0)
-	return;
+    return;
     da[0] = repnum;
     nr = ac - 1;
     for (i = nr; i > 0; i--) {
@@ -439,7 +440,7 @@ mac_msg(int ac, char **av)
     double a[8];
  
     if (ac < 3)
-	return;
+    return;
     sprintf(ctext_.msg, "(%s) (%s) \"", av[1], av[2]);
     n = (int)strlen(ctext_.msg);
     for (i = 0; i < (ac - 3); i++)
@@ -534,7 +535,7 @@ mac_getdef(int mn, char *s)
 }
 
 void
-mac_preinst()
+mac_preinst(void)
 {
     char *av[3];
     int ac, i;

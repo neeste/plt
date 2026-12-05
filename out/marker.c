@@ -56,9 +56,7 @@ static FONT *symfnt;
 static TRANSF ndt;
 
 void
-marker(n, px, py)
-int     n;
-float  *px, *py;
+marker(int n, float *px, float *py)
 {
     int     k;
 
@@ -75,7 +73,7 @@ sym_marker(int n, float *px, float *py, int k)
     float   a;
 
     if (k < 0)  /* check range of symbol code */
-        return;
+    return;
     symfnt = fntsym();
     ndx0 = symfnt->fnx0;
     ndy0 = symfnt->fny0;

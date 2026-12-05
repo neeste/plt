@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* setprm.c 
  *
  *
@@ -36,12 +38,12 @@ setprm(char *instr)
  *     Check if it's a text parameter.
  */
     if (sttxpm(instr) != 0)
-	return;
+    return;
 /*
  *    Entry was not a text parameter, see if it's a numeric parameter
  */
     if (stnmpm(instr) != 0)
-	return;
+    return;
 /*
  *     It's not numeric and it's not text, so it must be an error.
  */

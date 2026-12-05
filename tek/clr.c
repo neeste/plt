@@ -1,3 +1,5 @@
+static void puttek(char   * s);
+
 /* clr - Clear graphics screen */
 
 #include <stdio.h>
@@ -20,9 +22,7 @@ main(int ac, char **av)
 }
 
 #ifdef TSX
-static void
-puttek(s)
-char   *s;
+static void puttek(char   * s)
 {
     static char dc1 = 17, dc3 = 19, ctrlc = 3;
     static int *ttrs = 0, *ttrb = 0, *ttts = 0, *tttb = 0;

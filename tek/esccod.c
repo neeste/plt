@@ -1,3 +1,8 @@
+static double btof(void);
+void alfrsp(void);
+int gettkb(void);
+int getnum(void);
+
 /* esccod.c */
 
 #include <stdio.h>
@@ -58,7 +63,7 @@ esccod(int *x, int *y)
 	} else if (e == '`');
 	else
 	    put_back = e;
-	return;
+    return;
     }
     e = gettkb();		/* get next byte after 'A' */
     switch (e) {
@@ -160,8 +165,7 @@ esccod(int *x, int *y)
 /*
  * btof - get a floating-point number from the input stream
  */
-static double 
-btof()
+static double btof(void)
 {
     register unsigned int e;
     int     frac, neg;
@@ -243,8 +247,7 @@ devres(int num)
 #define	ALTFNT 11
 #define	FONT    0
 #define	SPACON  0
-void
-alfrsp()
+void alfrsp(void)
 {
     alfcom_.charsp = CHARSP;
     alfcom_.linesp = LINESP;
@@ -288,8 +291,7 @@ alfctr(int awidth, int ahgt, int arot, int asln, float *ptr)
 /*
  * gettkb - get a byte from the tek file 
  */
-int
-gettkb()
+int gettkb(void)
 {
     int     c;
 
@@ -305,8 +307,7 @@ gettkb()
 /*
  * getnum - get a number from the input stream
  */
-int
-getnum()
+int getnum(void)
 {
     int     gettkb_();
     int     num, e;

@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <stdio.h>
+
 /* linplt.c 
  *
  *
@@ -268,14 +271,14 @@ cumplt(int npts)
 	float  *xx, *yy;
 
 	if (npts <= 0)
-	return;
+    return;
 	npcd = 2 * (npts + 2);  // allow for extensions
 	//
 	// Allocate memory for cum. dist.
 	//
 	xx = (float *) calloc(npcd * 2, sizeof(float));
 	if (xx == NULL)
-	return;
+    return;
 	yy = xx + npcd;
 	//
 	// Sort the data values

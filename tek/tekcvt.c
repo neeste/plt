@@ -1,3 +1,5 @@
+void tekcvt(void);
+
 /* tekcvt.c */
 
 #include <stdio.h>
@@ -28,8 +30,7 @@ extern int plotterstatus;
  tekcvt - convert a tek file to move and draw commands
  */
 
-void
-tekcvt()
+void tekcvt(void)
 {
    int b, dflag, gettkb();
    int x=0, y=0;

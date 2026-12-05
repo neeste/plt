@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 /* generate test data */
 
 #include <stdio.h>
@@ -23,7 +25,8 @@ extern double sin();
 extern double cos();
 static char *fn = "bdat.dat";
 
-main()
+int
+main(void)
 {
     int     i, n = 500, f, nb;
     double  a = 1000., dp, p, xc = 5, yc = 3;

@@ -47,7 +47,7 @@ axgrid(char revers, char xflag, char bflag, char eflag,
     }
 
     if (vint == 0.0 && vcyc == 0.0)
-	return;
+    return;
     if (revers) {
 	s2 = vmin;
 	s1 = vmax;

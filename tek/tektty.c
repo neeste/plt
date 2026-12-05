@@ -1,3 +1,7 @@
+void pdopen(void);
+void ppage(void);
+void pdclose(void);
+
 /* tektty.c */
 
 #include <stdio.h>
@@ -14,10 +18,7 @@ void page();
 
 static double adupi = (10.5 / 4095);
 
-int
-main(argc, argv)
-int     argc;
-char   *argv[];
+int main(int argc, char   * argv[])
 {
     tekcat(argc, argv);
     return (0);
@@ -26,8 +27,7 @@ char   *argv[];
 
 /* pdopen - open the plotting device */
 
-void
-pdopen()
+void pdopen(void)
 {
     int     idev;
 
@@ -64,8 +64,7 @@ pdraw(int ix, int iy)
 
 /* ppage - erases screen and home */
 
-void
-ppage()
+void ppage(void)
 {
     page();			/* wait for carriage return from keyboard */
 }
@@ -81,8 +80,7 @@ ppen(int bpen)
 
 /* pdclose */
 
-void
-pdclose()
+void pdclose(void)
 {
     clsout();
 }

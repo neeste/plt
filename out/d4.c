@@ -19,7 +19,7 @@ void    d4close(), d4trns(), d4page();
  * d4bind - override default device function
  */
 void
-d4bind()
+d4bind(void)
 {
     d_open = d4open;
     d_close = d4close;
@@ -31,7 +31,7 @@ d4bind()
  * d4open - initialize plotting device
  */
 int
-d4open()
+d4open(void)
 {
     dev_.adupi = adupi;		/* addressable units per inch */
     dev_.txpr = TXPRSTK;	/* text precision = stroke */
@@ -46,7 +46,7 @@ d4open()
  * d4close - close plotting device
  */
 void
-d4close()
+d4close(void)
 {
 }
 
@@ -58,9 +58,7 @@ d4close()
  *	do_gs	move/draw flag: 0 = move, 1 = draw
  */
 void
-d4trns(xx, yy, do_gs)
-double  xx, yy;
-int     do_gs;
+d4trns(double xx, double yy, int do_gs)
 {
     printf("%s to (%6.2f, %6.2f)\n", (do_gs) ? "draw" : "move", xx, yy);
 }
@@ -69,12 +67,12 @@ int     do_gs;
  * d4page - signal new page (media change)
  */
 void
-d4page()
+d4page(void)
 {
 }
 
 int
-chkdev()
+chkdev(void)
 {
     return (DEFAULT_DEVICE);
 }

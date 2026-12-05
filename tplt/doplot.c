@@ -85,7 +85,7 @@ void
 doplot(int nkeep)
 {
     if (init_frame())
-	return;
+    return;
     if ((misc_.ifrom <= misc_.inow) && (misc_.inow <= misc_.ito)) {
 	misc_.pltyet = TRUE;
 	/* Do the header, maybe */

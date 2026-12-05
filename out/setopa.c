@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 /*
  * setopa - set output primitive attributes
  */

@@ -50,7 +50,7 @@ static int pgn = 0;
  * d8bind - overide default device function
  */
 void
-d8bind()
+d8bind(void)
 {
     d_open = d8open;
     d_close = d8close;
@@ -65,7 +65,7 @@ d8bind()
  * d8open - initialize plotting device
  */
 int
-d8open()
+d8open(void)
 {
     putstr("<?xml version=\"1.0\" standalone=\"no\"?>");
     putstr("<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\""); 
@@ -106,7 +106,7 @@ d8open()
  * d8close - close plotting device
  */
 void
-d8close()
+d8close(void)
 {
     end_page();
     putstr("</g><!-- EOF -->");
@@ -130,7 +130,7 @@ d8trns(double xx, double yy, int do_gs)
     y = YTRAN(yy);
     if (do_gs == 0 && npt > 0) {
 	if (x == xpt[npt - 1] && y == ypt[npt - 1]) {
-	    return;
+    return;
 	} else {
 	    stroke(0);
 	}
@@ -171,7 +171,7 @@ d8curv(float *xx, float *yy)
  * d8page - signal new page (media change)
  */
 void
-d8page()
+d8page(void)
 {
     end_page();
 }
@@ -203,7 +203,7 @@ d8fill(int n, float *px, float *py, int fg, int nc)
     set_clip(1);
     ci = fg ? dev_.fgci : dev_.bgci;
     if (ci < 0)
-	return;
+    return;
     c = set_color(ci);
     fprintf(fpout, "<path style=\"stroke:none;");
     fprintf(fpout, "fill:#%06X;\"\n", c);
@@ -312,7 +312,7 @@ rectangle(double x1, double y1, double x2, double y2, int c)
 }
 
 static void
-scr_clear()
+scr_clear(void)
 {
     int     c;
 
@@ -323,7 +323,7 @@ scr_clear()
 }
 
 static void
-fountain()
+fountain(void)
 {
     int     c;
 
@@ -344,10 +344,10 @@ fountain()
 /****************************************************************************/
 
 static void
-begin_page()
+begin_page(void)
 {
     if (cleared)
-        return;
+    return;
     fprintf(fpout, "<g id=\"page %d\">\n", ++pgn);
     set_clip(0);
     if (dev_.fnci >= 0 && dev_.bgci >= 0) {
@@ -360,7 +360,7 @@ begin_page()
 }
 
 static void
-end_page()
+end_page(void)
 {
     if (npt)
         stroke(0);

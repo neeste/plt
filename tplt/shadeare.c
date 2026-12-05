@@ -9,7 +9,7 @@ shadearea(int n, float *px, float *py, int ssi)
     int     solid, hatch, outline, ci = 0, si = 0;
 
     if (ssi < 0)
-	return;
+    return;
 
     hatch = (ssi % 20) - 2;
     outline = ((ssi == 0) || ((ssi % 40) >= 20));
@@ -44,7 +44,7 @@ shadearea(int n, float *px, float *py, int ssi)
 	area(n, px, py);
 //	if (ssi == 40 || ssi == 60)
 	if (ssi == 40)
-	    return;
+    return;
     }
     if (hatch >= 0) {		/* HATCH FILL */
  	if (misc_.colors)

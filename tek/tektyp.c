@@ -1,3 +1,9 @@
+void pdopen(void);
+void pdclose(void);
+void ppage(void);
+void pwait(void);
+void doplot(void);
+
 /* tektyp.c */
 
 #include <stdio.h>
@@ -43,8 +49,7 @@ static struct cpplot {
 /*
  * pdopen -
  */
-void
-pdopen()
+void pdopen(void)
 {
     char   *pbuf, *pend;
     arccom_.segmin = 39.;	/* minimum arc segment length */
@@ -68,8 +73,7 @@ pdopen()
  * pdclose -
  */
 
-void
-pdclose()
+void pdclose(void)
 {
     doplot();
     pwait();
@@ -104,7 +108,7 @@ pdraw(int ix, int iy)
     iydis = abs(iydif);
     BUF(cpplot_.ixpen, cpplot_.iypen) = cpplot_.symbol;
     if ((ixdis == 0) && (iydis == 0))
-	return;
+    return;
     if (ixdis > iydis) {
 	idx = ixdif / ixdis;
 	dy = iydif / (double) ixdif;
@@ -139,8 +143,7 @@ ppen(int ipen)
 /*
  * ppage -
  */
-void
-ppage()
+void ppage(void)
 {
     char   *pbuf, *pend;
     doplot();
@@ -152,8 +155,7 @@ ppage()
 /*
  * pwait
  */
-void
-pwait()
+void pwait(void)
 {
     putchar(BELL);
     fflush(stdout);
@@ -163,8 +165,7 @@ pwait()
 /*
  * doplot - put out hard copy of plot file to the console
  */
-void
-doplot()
+void doplot(void)
 {
     int     i, j, n;
     for (j = YMAX; j >= 1; j--) {

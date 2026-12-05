@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  *
  * 	getmsg (instr)
@@ -49,7 +51,7 @@ getmsg(char *instr)
 
 /* Find first double quote mark */
     if ((openquote = indx(instr, '"')) == 0)
-	return;
+    return;
 
 /*  Skip blank leading blanks */
 
@@ -74,9 +76,9 @@ getmsg(char *instr)
 	ps = instr;
 	term = TRUE;
 	if (get_tty(prompt, ps, MAXLINE) < 0)
-	    return;
+    return;
 	if (ps[0] == CNULL)
-	    return;
+    return;
     }
 /*
  * Get more lines until a delimiting quotation mark is found,

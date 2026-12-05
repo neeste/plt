@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  * sktext
  */
@@ -100,7 +102,7 @@ drachar(double xllt, double yllt, int k, int clipyet)
 
     /* check range of character code */
     if (k < 0 || k >= skfont->nkhar) {
-	return;
+    return;
     }
     /* find first and last nodes in table */
     fnode = skfont->node + skfont->khar[k] - 1;

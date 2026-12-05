@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  File:	macout.c
 */
@@ -104,5 +106,5 @@ CantCreateWindow:
 CantSetMenuBar:
 CantGetNibRef:
 //    return err;
-    return 0;
+    return;
 }

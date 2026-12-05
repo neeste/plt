@@ -97,7 +97,7 @@ connect_nodes(float *x, float *y, char *a, int np, int clipyet)
     int     i;
 
     if (np < 2)
-	return;
+    return;
     xt = *x;
     yt = *y;
     if (clipyet) {

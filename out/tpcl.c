@@ -115,7 +115,7 @@ tpcc(float *x, float *y)
 	    c++;
     }
     if (c == 4) {			// all points outside
-	return;
+    return;
     } else if (c == 0) {
         if (!at_curpnt(x[0], y[0])) {	// all points inside
 	    DEV_TRNS(x[0], y[0], 0);

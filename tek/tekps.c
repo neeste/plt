@@ -1,3 +1,7 @@
+void pdopen(void);
+void ppage(void);
+void pdclose(void);
+
 /* tekps.c */
 
 #include <stdio.h>
@@ -23,8 +27,7 @@ main(int argc, char **argv)
 
 /* pdopen - open the plotting device */
 
-void
-pdopen()
+void pdopen(void)
 {
     int     idev;
 
@@ -62,8 +65,7 @@ pdraw(int ix, int iy)
 
 /* ppage - erases screen and home */
 
-void
-ppage()
+void ppage(void)
 {
     page();			/* wait for carriage return from keyboard */
 }
@@ -79,8 +81,7 @@ ppen(int bpen)
 
 /* pdclose */
 
-void
-pdclose()
+void pdclose(void)
 {
     clsout();
 }

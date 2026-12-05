@@ -1,3 +1,6 @@
+#include <string.h>
+#include <stdlib.h>
+
 /*
  * d4msdos - subroutines for producing PC graphics
  */
@@ -88,7 +91,7 @@ void    d4fill(int, float *, float *, int, int);
  * d4bind - override default device function
  */
 void
-d4bind()
+d4bind(void)
 {
     d_open = d4open;
     d_close = d4close;
@@ -104,7 +107,7 @@ d4bind()
  * d4open - initialize plotting device
  */
 int
-d4open()
+d4open(void)
 {
     if (orig_graf_mode == 0)
 	orig_graf_mode = gr_gtmod();
@@ -162,7 +165,7 @@ d4open()
  * d4close - close plotting device
  */
 void
-d4close()
+d4close(void)
 {
     end_page();
     gr_init(orig_graf_mode, 0, 0);
@@ -177,9 +180,7 @@ d4close()
  *		1 = draw
  */
 void
-d4trns(xx, yy, do_gs)
-double  xx, yy;
-int     do_gs;
+d4trns(double xx, double yy, int do_gs)
 {
     int     x, y, c;
     static int xpos = 0, ypos = 0;
@@ -203,7 +204,7 @@ int     do_gs;
  * d4page - signal new page (media change)
  */
 void
-d4page()
+d4page(void)
 {
     end_page();
 }
@@ -212,8 +213,7 @@ d4page()
  * d4pnwd - set pen width
  */
 void
-d4pnwd(pw)
-double  pw;			/* pen width in inches */
+d4pnwd(double pw)
 {
     if (pw < 0)
 	pw *= (-0.005);		/* fix-up negative values */
@@ -224,22 +224,19 @@ double  pw;			/* pen width in inches */
 /*
  *      Fill a polygon area.
  */
-void
-d4fill(n, px, py, fg, nc)
-int     n, fg;
-float  *px, *py;
+void d4fill(int n, float *px, float *py, int fg, int nc)
 {
     int    *ix, *iy;
     float   xt, yt;
     int     i, c;
 
     if (n < 3)
-	return;
+    return;
     if (!cleared)
 	begin_page();
     ix = (int *) malloc(2 * n * sizeof(int));
     if (ix == NULL)
-	return;
+    return;
     iy = ix + n;
     for (i = 0; i < n; i++) {
 	if (nc) {
@@ -263,13 +260,13 @@ float  *px, *py;
 }
 
 void
-d4setpal()
+d4setpal(void)
 {
     int     i, n;
     double  s;
 
     if (ncolors <= 2)
-	return;
+    return;
     n = dev_.nci;
     s = (ct_max > 0) ? 1.0 / ct_max : 1.0;
     for (i = 0; i < n; i++)
@@ -277,7 +274,7 @@ d4setpal()
 }
 
 void
-d4clip()
+d4clip(void)
 {
     int    ix1, iy1, ix2, iy2;
 
@@ -289,7 +286,7 @@ d4clip()
 }
 
 int
-chkdev()
+chkdev(void)
 {
     char   *d, dev[9];
     int     c, i;
@@ -332,7 +329,7 @@ chkdev()
 }
 
 static void
-begin_page()
+begin_page(void)
 {
     cleared = 1;
     if (ncolors <= 2)
@@ -346,7 +343,7 @@ begin_page()
 }
 
 static void
-end_page()
+end_page(void)
 {
     int     c;
 
@@ -364,7 +361,7 @@ end_page()
 /* d4box - draw box
 */
 static void
-d4box()
+d4box(void)
 {
     float x = XPAGE, y = YPAGE, z = 0.0;
 
@@ -377,7 +374,7 @@ d4box()
 }
 
 static void
-cursor()
+cursor(void)
 {
     char    s[40];
     static int xrf = 0;
@@ -540,7 +537,7 @@ cursor()
 		gr_rectf(c1, r1, c2, r2, c_bgc);
 	    else
 		gr_putimage(c1, r1, pixbuf, 1);
-	    return;
+    return;
 	default:
 	    continue;
 	}
@@ -566,7 +563,7 @@ cursor_move(x, y)
 }
 
 static void
-cursor_del()
+cursor_del(void)
 {
     if (c_on) {			/* remove the old line */
 	gr_dotty(DT_XOR);
@@ -578,7 +575,7 @@ cursor_del()
 }
 
 static int
-getevent()
+getevent(void)
 {
     int     c, llb, lrb;
 
@@ -605,7 +602,7 @@ getevent()
 }
 
 static void
-fountain()
+fountain(void)
 {
     if (dev_.nci < 125 && 255 <= ncolors)
 	vga_fountain();
@@ -614,7 +611,7 @@ fountain()
 }
 
 static void
-ega_fountain()
+ega_fountain(void)
 {
     int     i, ii, y1, y2;
     unsigned char fill[8];
@@ -642,7 +639,7 @@ ega_fountain()
 }
 
 static void
-vga_fountain()
+vga_fountain(void)
 {
     double  fnr, fng, fnb, bgr, bgg, bgb, rr, gg, bb, s;
     int     i, y1, y2, bgc, fnc;
@@ -705,7 +702,7 @@ setgray(g)
 }
 
 void
-reset_ega_colors()
+reset_ega_colors(void)
 {
     extern RGB_COLOR ct16[16];
 

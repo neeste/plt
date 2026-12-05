@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* tek.h */
 
 #define ON    1

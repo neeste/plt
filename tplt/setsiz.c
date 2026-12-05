@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  *
  *     setsiz
@@ -42,7 +44,7 @@ setsiz(void)
 {
 /* See if new weights are desired or is previous weights are to be used */
     if (param_.sizfac < 0.)
-	return;			/* If previous to be used */
+    return;			/* If previous to be used */
     else if (param_.sizfac == 0.)	/* If no factor provided */
 	size_.avgaxl = (param_.xlen + param_.ylen) / 2;
     else

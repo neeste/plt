@@ -17,7 +17,7 @@ axes3(void)
  * Process GRID LINES
  */
     if (param_.grid == 0 || size_.grdlnw == 0)
-	return;
+    return;
     setplt((int) param_.grdtyp, 0);     /* set grid line type */
     setplw(size_.grdlnw);               /* Set the grid line weight */
     if (misc_.colors)

@@ -79,7 +79,7 @@ Pixmap backup;
  * d4bind - override default device function
  */
 void
-d4bind()
+d4bind(void)
 {
     d_open = d4open;
     d_close = d4close;
@@ -93,7 +93,7 @@ d4bind()
  * d4open - initialize plotting device
  */
 int
-d4open()
+d4open(void)
 {
 
     int     dpth;
@@ -198,7 +198,7 @@ d4open()
  * d4close - close plotting device
  */
 void
-d4close()
+d4close(void)
 {
     if (!cleared_yet)
 	begin_page();
@@ -216,9 +216,7 @@ d4close()
  *              1 = draw
  */
 void
-d4trns(xx, yy, do_gs)
-double  xx, yy;
-int     do_gs;
+d4trns(double xx, double yy, int do_gs)
 {
     int     x, y, c;
     static int xpos = 0, ypos = 0;
@@ -242,7 +240,7 @@ int     do_gs;
  * d4page - signal new page (media change)
  */
 void
-d4page()
+d4page(void)
 {
     end_page();
 }
@@ -251,8 +249,7 @@ d4page()
  * d4pnwd - set pen width
  */
 void
-d4pnwd(pw)
-double  pw;			/* pen width in inches */
+d4pnwd(double pw)
 {
     unsigned int lnwd;
 
@@ -267,9 +264,7 @@ double  pw;			/* pen width in inches */
  *	  (do this in NC to avoid duplicating arrays)
  */
 void
-d4fill(n, px, py, fg, nc)
-int     n, fg, nc;
-float  *px, *py;
+d4fill(int n, float *px, float *py, int fg, int nc)
 {
     int     i, c;
     float   xt, yt;
@@ -298,7 +293,7 @@ float  *px, *py;
 }
 
 static void
-scr_clear()
+scr_clear(void)
 {
     set_color(BGC(dev_.bgci));
     XFillRectangle(mdsp, mwin, mgc, 0, 0, xpix, ypix);
@@ -306,10 +301,10 @@ scr_clear()
 }
 
 static void
-begin_page()
+begin_page(void)
 {
     if (cleared)
-	return;
+    return;
     usleep(250 * 1000);
     if (ncolors <= 2 || BGC(dev_.fnci) == BGC(dev_.bgci))
 	scr_clear();
@@ -321,10 +316,10 @@ begin_page()
 }
 
 static void
-end_page()
+end_page(void)
 {
     if (!cleared)
-	return;
+    return;
     XFlush(mdsp);
     if (dev_.prompt) {
 	beep();
@@ -336,7 +331,7 @@ end_page()
 /* d4box - draw box
  */
 static void
-d4box()
+d4box(void)
 {
     float   x = XPAGE, y = YPAGE, z = 0.0;
 
@@ -391,7 +386,7 @@ set_color(int c)
 }
 
 static void
-fountain()
+fountain(void)
 {
     int     i, j, k, y1, y2;
     int     r, g, b;
@@ -420,7 +415,7 @@ fountain()
 and exits when it recieves a keyboard event  */
 
 static int
-get_event()
+get_event(void)
 {
     static XEvent report;
 
@@ -448,7 +443,7 @@ get_event()
 }
 
 int
-chkdev()
+chkdev(void)
 {
     if (getenv("DISPLAY"))
     	return (X_DEVICE);

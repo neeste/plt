@@ -1,3 +1,6 @@
+void set_stdfont(void);
+void set_altfont(void);
+
 /*
  *  alfa0 - font0
  */
@@ -22,16 +25,14 @@ static int nkhar = NKHAR_0;
 static int *khar = khar_0;
 static int *node = node_0;
 
-void
-set_stdfont()
+void set_stdfont(void)
 {
     nkhar = NKHAR_0;
     node = node_0;
     khar = khar_0;
 }
 
-void
-set_altfont()
+void set_altfont(void)
 {
     nkhar = NKHAR_11;
     node = node_11;
@@ -47,7 +48,7 @@ alfa (int b, int *pxx, int *pyy)
 	int j, lx, nx, ly, ny, ia;
 
 	if ( b < 0 || b >= nkhar )	/* Make sure index is in range */
-	    return;
+    return;
 
 	TR(1,3) = *pxx;
 	TR(2,3) = *pyy;

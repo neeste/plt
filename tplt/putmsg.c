@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  *
  * 	putmsg
@@ -38,7 +40,7 @@ putmsg(char *mesg, int nline)
     double  chux, chuy;
 
     if (init_frame())
-	return;
+    return;
     if (misc_.ifrom <= misc_.inow && misc_.inow <= misc_.ito) {
 	misc_.pltyet = TRUE;
 	if (nline == 0) {

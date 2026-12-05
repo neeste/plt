@@ -19,7 +19,7 @@ axes5(void)
  * Process AXIS LABELS
  */
     if (size_.lablnw == 0.0)
-	return;
+    return;
     settxlw(size_.lablnw);	/* Set text line weight */
     if (misc_.colors)
 	settxci((int) param_.labcol);	/* Set text color */

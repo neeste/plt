@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 /* version.h */
 
 #define REV	"Version: 6.00, Date: 2-Aug-2026"

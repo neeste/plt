@@ -12,6 +12,6 @@ void
 tcirc_(int *pradius)
 {
 	/* function never called therefore not tested */
-	return;
+    return;
 }
 

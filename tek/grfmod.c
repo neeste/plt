@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 /* grfmod.c */
 
 #include "tcom.h"

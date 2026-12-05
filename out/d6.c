@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 /*
  * d6 - subroutines for producing CGM binary encoding
  */
@@ -50,7 +52,7 @@ void    d6fill(int, float *, float *, int, int);
  * d6bind - override default device function
  */
 void
-d6bind()
+d6bind(void)
 {
     d_open = d6open;
     d_close = d6close;
@@ -64,7 +66,7 @@ d6bind()
  * d6open - initialize plotting device
  */
 int
-d6open()
+d6open(void)
 {
     xdp = (int *) calloc(NPTS * 2, sizeof(int));
     if (xdp == NULL)
@@ -91,7 +93,7 @@ d6open()
  * d6close - close plotting device
  */
 void
-d6close()
+d6close(void)
 {
     end_page();
     encode(0, 2, 0);		/* end metafile */
@@ -127,7 +129,7 @@ d6trns(double xx, double yy, int do_gs)
  * d6page - signal new page (media change)
  */
 void
-d6page()
+d6page(void)
 {
     end_page();
 }
@@ -159,7 +161,7 @@ d6fill(int n, float *px, float *py, int fg, int nc)
     intout(1);			        /* solid fill */
     fc = fg ? dev_.fgci : dev_.bgci;    /* fill color */
     if (fc < 0)
-	return;
+    return;
     if (fc != lastfillcolor) {
 	encode(5, 23, colormode == INDEXED ? 2 : 6);	/* set fill color */
 	colorout(fc);
@@ -225,7 +227,7 @@ colorout(int i)
 }
 
 static void
-cgm_header()
+cgm_header(void)
 {
     int     i, n;
     static char *comment;
@@ -266,7 +268,7 @@ cgm_header()
 }
 
 static void
-begin_page()
+begin_page(void)
 {
     int     i;
     double  r2, g2, b2;
@@ -341,7 +343,7 @@ begin_page()
 }
 
 static void
-end_page()
+end_page(void)
 {
     if (ndp > 1)
 	stroke(0);
@@ -354,7 +356,7 @@ end_page()
 }
 
 static void
-background()
+background(void)
 {
     double   r2, g2, b2;
 
@@ -380,7 +382,7 @@ background()
 }
 
 static void
-fountain()
+fountain(void)
 {
     double  rstep, gstep, bstep, dy;
     double  r1, r2, g1, g2, b1, b2, y1, y2;

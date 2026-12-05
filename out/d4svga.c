@@ -1,3 +1,5 @@
+#include <string.h>
+
 /*
  * d4svga - subroutines for producing SVGALIB graphics
  */
@@ -41,7 +43,7 @@ void    d4close(), d4trns(), d4pnwd(), d4page();
  * d4bind - override default device function
  */
 void
-d4bind()
+d4bind(void)
 {
     d_open = d4open;
     d_close = d4close;
@@ -54,7 +56,7 @@ d4bind()
  * d4open - initialize plotting device
  */
 int
-d4open()
+d4open(void)
 {
     int mode;
 
@@ -85,7 +87,7 @@ d4open()
  * d4close - close plotting device
  */
 void
-d4close()
+d4close(void)
 {
     end_page();
     vga_setmode(TEXT);
@@ -99,9 +101,7 @@ d4close()
  *		1 = draw
  */
 void
-d4trns(xx, yy, do_gs)
-double  xx, yy;
-int     do_gs;
+d4trns(double xx, double yy, int do_gs)
 {
     double  dx, dy, ms, mg, vx, vy, hw;
     int     sx, sy, tx, ty, cp, wx, wy;
@@ -179,7 +179,7 @@ int     do_gs;
  * d4page - signal new page (media change)
  */
 void
-d4page()
+d4page(void)
 {
     end_page();
 }
@@ -188,8 +188,7 @@ d4page()
  * d4pnwd - set pen width
  */
 void
-d4pnwd(pw)
-double  pw;			/* pen width in inches */
+d4pnwd(double pw)
 {
     if (pw < 0)
 	pw *= (-0.005);	/* fix-up negative values */
@@ -198,7 +197,7 @@ double  pw;			/* pen width in inches */
 }
 
 int
-chkdev()
+chkdev(void)
 {
     char *s;
 
@@ -211,7 +210,7 @@ chkdev()
 }
 
 static void
-scr_clear()
+scr_clear(void)
 {
     int x, y;
 
@@ -223,7 +222,7 @@ scr_clear()
 }
 
 static void
-begin_page()
+begin_page(void)
 {
     cleared = 1;
     if (ncolors <= 2 || BGC(dev_.fnci) == BGC(dev_.bgci))
@@ -235,7 +234,7 @@ begin_page()
 }
 
 static void
-end_page()
+end_page(void)
 {
     if (!cleared)
 	begin_page();
@@ -249,7 +248,7 @@ end_page()
 /* d4box - draw box
 */
 static void
-d4box()
+d4box(void)
 {
     float x = XPAGE, y = YPAGE, z = 0.0;
 
@@ -262,7 +261,7 @@ d4box()
 }
 
 static void
-fountain()
+fountain(void)
 {
     int     i, ii, x, y, y1, y2;
     unsigned char fill[8];

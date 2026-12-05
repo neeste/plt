@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /* sttxpm.c */
 
 #include <string.h>

@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /*
  * opninc - open include file
  */
@@ -24,7 +26,7 @@ opninc(char *instr)
     if (cincl_.inclev >= MAXINCL) {	/* check nesting depth */
 	sprintf(ctext_.msg, " Illegal CALL/INCLUDE nesting\n");
 	errout(ctext_.msg);
-	return;
+    return;
     }
     getfn(instr, fn, NAMESIZE, ".plt");
     getpn(pn, fn);
@@ -35,7 +37,7 @@ opninc(char *instr)
 	    " *** can't open INCLUDE or CALL file: %s\n", pn);
 	errout(ctext_.msg);
 	misc_.lunin = cincl_.inc_file[cincl_.inclev];
-	return;
+    return;
     }
     cincl_.inclev++;
     misc_.lftovr = 0;
@@ -70,7 +72,7 @@ opnfnt(char *instr, int fnttyp)
     getfn(instr, fn, NAMESIZE, dex);
     if (strcmp(fn, dex) == 0) {		/* if no file name */
 	(void) ldfont("", fnttyp);	/* use internal font */
-	return;
+    return;
     }
 #ifdef DEBUG
     if (flags_.dbflg) {
@@ -106,7 +108,7 @@ opnfnt(char *instr, int fnttyp)
 
     switch (status) {
     case 0:
-	return;
+    return;
     case 1:
 	sprintf(ctext_.msg, " *** can't open FONT file: %s\n", fn);
 	break;

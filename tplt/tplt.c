@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <stdio.h>
+
 /*
  * tplt.c - main routine for PLT program
  */
@@ -27,7 +30,9 @@
 #   define  IN_TT   _isatty(_fileno(stdin))
 # endif
 # ifdef WIN32
+#  ifndef _CONSOLE
 void    win_mesg(char *, char *);
+#  endif
 #   define  OS      "WIN32"
 #   define  IN_TT   0
 # endif
@@ -178,7 +183,7 @@ tplt(int argc, char **argv)
 	    case 'v':
 		version();
 		fatal(0);
-		return;
+    return;
 	    }
 #ifdef MAIN	    /* Allow parameters setting in command line */
 	} else if (strchr(cav, '=') != NULL) {
@@ -200,7 +205,7 @@ tplt(int argc, char **argv)
             if (misc_.lunin == NULL) {
                 sprintf(ctext_.msg, "plt: can't open file %s\n", misc_.filinm);
                 fatal(1);
-                return;
+    return;
             }
             if (incldf) {
                 merge();
@@ -252,7 +257,7 @@ usage(void)
 }
 
 void
-free_dat()
+free_dat(void)
 {
     free_zero(xdat);
     free_zero(ydat);
@@ -278,12 +283,12 @@ fatal(int ec)
 {
     free_dat();
     clsout();
-#ifdef WIN32
+#if defined(WIN32) && !defined(_CONSOLE)
     win_mesg(ec ? "Fatal Error" : "PLT version", ctext_.msg);
-#else /* WIN32 */
+#else /* WIN32 && !_CONSOLE */
     fprintf(stderr, "\n%s", ctext_.msg);
     fprintf(stderr, "%s %s\n%s\n", COPY, BTNRH, RIGHTS);
-#endif /* WIN32 */
+#endif /* WIN32 && !_CONSOLE */
     exit(ec);
 }
 
@@ -356,6 +361,14 @@ merge(void)
 }
 
 #ifdef MAIN
+#if defined(WIN32) && defined(_CONSOLE)
+int
+inq_break(void)
+{
+    return (0);
+}
+#endif
+
 int
 main(int argc, char **argv)
 {

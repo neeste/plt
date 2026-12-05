@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <stdio.h>
+
 /* pltblk.h - Global variables for PLT */
 
 struct param {

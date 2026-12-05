@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <stdio.h>
+
 /* tstout.c - test program for libout */
 
 #include "output.h"

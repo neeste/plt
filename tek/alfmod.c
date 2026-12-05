@@ -17,7 +17,7 @@ void
 alfmod (int b, int *pxx, int *pyy)
 {
     if( b < 0)
-	return;
+    return;
     alfa( b, pxx, pyy);
     return;
 }
@@ -42,7 +42,7 @@ alfarc(int lx, int ly, int *pnx, int *pny, int ia, float *ptr)
     if(dxy < 1.){
 	nuxy(*pnx,*pny,ptr,&x,&y);
 	tdraw(x,y);
-	return;
+    return;
 	}
     ixret = lx;
     iyret = ly;
@@ -60,7 +60,7 @@ alfarc(int lx, int ly, int *pnx, int *pny, int ia, float *ptr)
 	sinang = sin(fabs(angarc/2.));
 	if (sinang < .01){
 	    tdraw(x,y);
-	    return;
+    return;
 	    }
 	radius = (dxy/2.)/sinang;
 	if (ia > 0 && ia <= 180)
