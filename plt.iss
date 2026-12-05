@@ -1,7 +1,7 @@
 [Setup]
 AppName=Plt
-AppVerName=BTNRH PLT 5.16
-AppPublisher=Boys Town Nationial Research Hospital
+AppVerName=BTNRH PLT 6.00
+AppPublisher=Boys Town National Research Hospital
 AppPublisherURL=http://www.boystownhospital.org
 AppSupportURL=http://audres.org/rc/plt/
 AppUpdatesURL=http://audres.org/rc/plt/
@@ -14,6 +14,7 @@ Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "A
 
 [Files]
 Source: "VS18\Release\wplt.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "VS18\Release\cplt.exe"; DestDir: "{app}"; DestName: "plt.exe"; Flags: ignoreversion
 Source: "VS18\wplt.chm"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "demo\*"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 

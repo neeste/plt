@@ -1,4 +1,4 @@
-PLT for Windows version 5.16, Date: 12-May-20
+PLT for Windows version 6.00, Date: 2-Aug-2026
 Copyright 1988-2020 Boys Town National Research Hospital
 Non-profit redistribution permitted.
 

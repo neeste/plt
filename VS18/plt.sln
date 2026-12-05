@@ -11,6 +11,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "wplt", "wplt.vcxproj", "{F2
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "outdll", "outdll.vcxproj", "{0618C9F0-28BD-4303-B22D-EF91A5727E2A}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cplt", "cplt.vcxproj", "{ABCD1234-EFEF-4444-8888-AABBCCDDEEFF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -33,6 +35,10 @@ Global
 		{0618C9F0-28BD-4303-B22D-EF91A5727E2A}.Debug|Win32.Build.0 = Debug|Win32
 		{0618C9F0-28BD-4303-B22D-EF91A5727E2A}.Release|Win32.ActiveCfg = Release|Win32
 		{0618C9F0-28BD-4303-B22D-EF91A5727E2A}.Release|Win32.Build.0 = Release|Win32
+		{ABCD1234-EFEF-4444-8888-AABBCCDDEEFF}.Debug|Win32.ActiveCfg = Debug|Win32
+		{ABCD1234-EFEF-4444-8888-AABBCCDDEEFF}.Debug|Win32.Build.0 = Debug|Win32
+		{ABCD1234-EFEF-4444-8888-AABBCCDDEEFF}.Release|Win32.ActiveCfg = Release|Win32
+		{ABCD1234-EFEF-4444-8888-AABBCCDDEEFF}.Release|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
