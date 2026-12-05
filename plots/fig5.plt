@@ -1,138 +1,49 @@
-; fig5.plt - example of all 12 possible message alignments
+; colors.plt
 ;
-sort = 0
-axlwt = 0
-annlwt = 0
-header = 0
-xllc = 1.25
-yllc = 1
-xmin = 0
-xmax = 11
-ymin = 0
-ymax = 8.5
-xlen  =  7
-ylen  =  7
+header=0 : axlwt=0 : annlwt=0
+xmin=0 : ymin=0 : xmax=8 : ymax=8
+xllc=0 : yllc=0 : xlen=8 : ylen=8
 
-pltyp=rectangle
-0.75,1.25
-7.25,6.75
+;mhal=center : mval=bottom : msgsiz=2
+;5.25 6 "Colors"
+
+include plt.pal		; define a new color palette
+
+%define box ; <xllc> <yllc> <color_index> <color_name>
+xofst=0.25+$1 : yofst=$2 : shdcol=$3
+pltype=6 : shade=21 : xgain=1.2 : ygain=2
+mhal=center : mval=half : msgsiz=0.95
+(0.35*xgain+xofst) (0.35*ygain+yofst) "$3"
+0.0 0.0
+0.0 0.7
+0.7 0.7
+0.7 0.0
+0.4 0.0
+0.4 0.2
+0.5 0.2
+0.5 0.5
+0.2 0.5
+0.2 0.2
+0.3 0.2
+0.3 0.0
 plot
+mhal=center : mval=top : msgsiz=0.5
+(0.35*xgain+xofst) (-0.05*ygain+yofst) "$4"
+%%
 
-pltyp = symbol
-pltlwt = 1.5
-symbol = 7
-symsiz = 1
-7.0,2
-7.0,3
-7.0,4
-7.0,5
-7.0,6
-4.0,2
-4.0,3
-4.0,4
-4.0,5
-4.0,6
-1.0,2
-1.0,3
-1.0,4
-1.0,5
-1.0,6
-plot
-
-msgsiz = 0.8
-msgdat = yes
-msglwt = 1
-
-mxllc = 7.0
-mhalign = right
-myllc = 1
-mvalign = top
-"right"
-myllc = 2
-mvalign = bottom
-"Butterfly"
-myllc = 3
-mvalign = base
-"Butterfly"
-myllc = 4
-mvalign = half
-"Butterfly"
-myllc = 5
-mvalign = cap
-"Butterfly"
-myllc = 6
-mvalign = top
-"Butterfly"
-
-mxllc = 4.0
-mhalign = center
-myllc = 1
-mvalign = top
-"center"
-myllc = 2
-mvalign = bottom
-"Butterfly"
-myllc = 3
-mvalign = base
-"Butterfly"
-myllc = 4
-mvalign = half
-"Butterfly"
-myllc = 5
-mvalign = cap
-"Butterfly"
-myllc = 6
-mvalign = top
-"Butterfly"
-
-mxllc = 1.0
-mhalign = left
-myllc = 1
-mvalign = top
-"left"
-myllc = 2
-mvalign = bottom
-"Butterfly"
-myllc = 3
-mvalign = base
-"Butterfly"
-myllc = 4
-mvalign = half
-"Butterfly"
-myllc = 5
-mvalign = cap
-"Butterfly"
-myllc = 6
-mvalign = top
-"Butterfly"
-
-mxllc = 7.5
-mhalign = left
-myllc = 2
-mvalign = bottom
-"bottom"
-myllc = 3
-mvalign = base
-"base"
-myllc = 4
-mvalign = half
-"half"
-myllc = 5
-mvalign = cap
-"cap"
-myllc = 6
-mvalign = top
-"top"
-
-msgsiz = 1
-mxllc = 4.0
-myllc = 0.5
-mhalign = center
-mvalign = top
-"mhalign"
-
-mxllc = 7.5
-myllc = 6.75
-mhalign = left
-mvalign = base
-"mvalign"
+%box 1 4  0 "black"
+%box 2 4  1 "blue"
+%box 3 4  2 "green"
+%box 4 4  3 "cyan"
+%box 5 4  4 "red"
+%box 6 4  5 "magenta"
+%box 7 4  6 "brown"
+%box 8 4  7 "lt. gray"
+%box 1 2  8 "dk. gray"
+%box 2 2  9 "lt. blue"
+%box 3 2 10 "lt. green"
+%box 4 2 11 "lt. cyan"
+%box 5 2 12 "lt. red"
+%box 6 2 13 "lt. magenta"
+%box 7 2 14 "yellow"
+%box 8 2 15 "white"
