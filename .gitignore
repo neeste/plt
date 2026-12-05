@@ -38,3 +38,9 @@ ehthumbs.db
 Thumbs.db
 Makefile
 *.docx
+.ftp_auth
+.ftp_netrc
+Output/
+VS18/Release/
+VS18/Debug/
+.claude/

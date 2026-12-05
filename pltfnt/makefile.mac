@@ -47,6 +47,9 @@ symfnt.txt : pltfnt
 # TrueType collections (requires: pip install fonttools shapely)
 ttc :
 	python3 makettc.py
+	@if [ -d ../web/fonts ]; then \
+		for f in ttc/*.ttc; do cp "$$f" "../web/fonts/plt_$$(basename $$f)"; done; \
+	fi
 
 pft : stdfnt.pft altfnt.pft symfnt.pft
 

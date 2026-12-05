@@ -1,0 +1,26 @@
+# Auto-detect text files and normalize to LF in the repository
+* text=auto
+
+# Windows-specific scripts and project files keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.filters text eol=crlf
+*.iss text eol=crlf
+
+# Unix scripts keep LF
+*.sh text eol=lf
+
+# Binary assets
+*.ttc binary
+*.ttf binary
+*.pft binary
+*.icns binary
+*.ico binary
+*.chm binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.docx binary
+*.helpindex binary
