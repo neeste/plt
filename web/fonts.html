@@ -166,6 +166,18 @@
             font-size: 1.2rem;
         }
 
+        .font-label {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .font-file {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
         .links-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -215,40 +227,40 @@
 
         <div class="card">
             <h2>Available Fonts</h2>
-            <p>Select a TrueType Collection (.ttc) file to download. These fonts can be installed locally and referenced in your PLT scripts.</p>
+            <p>Select a TrueType Collection (.ttc) file to download. Each collection is derived from one of PLT's hand-made stroke fonts and includes four style-linked faces (Regular, Italic, Bold, and Bold Italic) ready to install on macOS or Windows for use in documents, slides, and figures.</p>
             
             <div class="download-links">
                 <div class="links-grid">
-                    <a href="fonts/plt_altbis.ttc" class="btn btn-secondary" download>
-                        <span>plt_altbis.ttc</span>
-                        <span class="download-icon">↓</span>
-                    </a>
-                    <a href="fonts/plt_altfnt.ttc" class="btn btn-secondary" download>
-                        <span>plt_altfnt.ttc</span>
-                        <span class="download-icon">↓</span>
-                    </a>
-                    <a href="fonts/plt_ipa.ttc" class="btn btn-secondary" download>
-                        <span>plt_ipa.ttc</span>
-                        <span class="download-icon">↓</span>
-                    </a>
-                    <a href="fonts/plt_oldalt.ttc" class="btn btn-secondary" download>
-                        <span>plt_oldalt.ttc</span>
-                        <span class="download-icon">↓</span>
-                    </a>
-                    <a href="fonts/plt_oldstd.ttc" class="btn btn-secondary" download>
-                        <span>plt_oldstd.ttc</span>
-                        <span class="download-icon">↓</span>
-                    </a>
-                    <a href="fonts/plt_stdbis.ttc" class="btn btn-secondary" download>
-                        <span>plt_stdbis.ttc</span>
-                        <span class="download-icon">↓</span>
-                    </a>
                     <a href="fonts/plt_stdfnt.ttc" class="btn btn-secondary" download>
-                        <span>plt_stdfnt.ttc</span>
+                        <span class="font-label"><span>PLT Standard</span><span class="font-file">plt_stdfnt.ttc</span></span>
                         <span class="download-icon">↓</span>
                     </a>
                     <a href="fonts/plt_stdfntii.ttc" class="btn btn-secondary" download>
-                        <span>plt_stdfntii.ttc</span>
+                        <span class="font-label"><span>PLT Standard II</span><span class="font-file">plt_stdfntii.ttc</span></span>
+                        <span class="download-icon">↓</span>
+                    </a>
+                    <a href="fonts/plt_stdbis.ttc" class="btn btn-secondary" download>
+                        <span class="font-label"><span>PLT Standard Bis</span><span class="font-file">plt_stdbis.ttc</span></span>
+                        <span class="download-icon">↓</span>
+                    </a>
+                    <a href="fonts/plt_altfnt.ttc" class="btn btn-secondary" download>
+                        <span class="font-label"><span>PLT Alternate</span><span class="font-file">plt_altfnt.ttc</span></span>
+                        <span class="download-icon">↓</span>
+                    </a>
+                    <a href="fonts/plt_altbis.ttc" class="btn btn-secondary" download>
+                        <span class="font-label"><span>PLT Alternate Bis</span><span class="font-file">plt_altbis.ttc</span></span>
+                        <span class="download-icon">↓</span>
+                    </a>
+                    <a href="fonts/plt_oldstd.ttc" class="btn btn-secondary" download>
+                        <span class="font-label"><span>PLT Old Standard</span><span class="font-file">plt_oldstd.ttc</span></span>
+                        <span class="download-icon">↓</span>
+                    </a>
+                    <a href="fonts/plt_oldalt.ttc" class="btn btn-secondary" download>
+                        <span class="font-label"><span>PLT Old Alternate</span><span class="font-file">plt_oldalt.ttc</span></span>
+                        <span class="download-icon">↓</span>
+                    </a>
+                    <a href="fonts/plt_ipa.ttc" class="btn btn-secondary" download>
+                        <span class="font-label"><span>PLT IPA</span><span class="font-file">plt_ipa.ttc</span></span>
                         <span class="download-icon">↓</span>
                     </a>
                 </div>

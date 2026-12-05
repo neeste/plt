@@ -44,3 +44,5 @@ Output/
 VS18/Release/
 VS18/Debug/
 .claude/
+scratch/
+mplt/warnings.log
