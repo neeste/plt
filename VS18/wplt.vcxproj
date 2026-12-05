@@ -95,8 +95,8 @@
     </Bscmake>
     <PostBuildEvent>
       <Message>Installing wplt</Message>
-      <Command>copy Release\wplt.exe x:\General_Progs
-copy Release\wplt.exe c:\usr\bin
+      <Command>if exist x:\General_Progs copy Release\wplt.exe x:\General_Progs
+if exist c:\usr\bin copy Release\wplt.exe c:\usr\bin
 </Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
